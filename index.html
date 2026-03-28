@@ -36,35 +36,24 @@
 <div class="grid" id="items"></div>
 
 <script>
-async function loadItems() {
-  const res = await fetch("https://api.allorigins.win/raw?url=https://www.depop.com/soldbyollie/");
-  const text = await res.text();
+const items = [
+  { name: "Example Item 1", img: "https://via.placeholder.com/250", link: "#" },
+  { name: "Example Item 2", img: "https://via.placeholder.com/250", link: "#" },
+  { name: "Example Item 3", img: "https://via.placeholder.com/250", link: "#" }
+];
 
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(text, "text/html");
-
-  const links = doc.querySelectorAll("a[href*='/products/']");
-  const container = document.getElementById("items");
-
-  links.forEach(el => {
-    const img = el.querySelector("img")?.src;
-    const name = el.innerText || "Item";
-    const link = el.href;
-
-    const card = `
-      <a href="${link}" target="_blank">
-        <div class="card">
-          <img src="${img}" />
-          <p>${name}</p>
-        </div>
-      </a>
-    `;
-
-    container.innerHTML += card;
-  });
-}
-
-loadItems();
+const container = document.getElementById("items");
+items.forEach(item => {
+  const card = `
+    <a href="${item.link}" target="_blank">
+      <div class="card">
+        <img src="${item.img}" />
+        <p>${item.name}</p>
+      </div>
+    </a>
+  `;
+  container.innerHTML += card;
+});
 </script>
 
 </body>
