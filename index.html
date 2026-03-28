@@ -36,36 +36,46 @@
 <div class="grid" id="items"></div>
 
 <script>
-async function loadItems() {
-  const res = await fetch("https://api.allorigins.win/raw?url=https://www.depop.com/soldbyollie/");
-  const text = await res.text();
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const res = await fetch("https://api.allorigins.win/raw?url=https://www.depop.com/soldbyollie/");
+    const text = await res.text();
 
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(text, "text/html");
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(text, "text/html");
 
-  const links = doc.querySelectorAll("a[href*='/products/']");
-  const container = document.getElementById("items");
+    const links = doc.querySelectorAll("a[href*='/products/']");
+    const container = document.getElementById("items");
 
-  links.forEach(el => {
-    const img = el.querySelector("img")?.src || "https://via.placeholder.com/250";
-    const name = el.innerText || "Item";
-    const link = el.href;
+    if (links.length === 0) {
+      container.innerHTML = "<p>No items found. Depop may have blocked the fetch.</p>";
+      return;
+    }
 
-    const card = `
-      <a href="${link}" target="_blank">
-        <div class="card">
-          <img src="${img}" />
-          <p>${name}</p>
-        </div>
-      </a>
-    `;
+    links.forEach(el => {
+      const img = el.querySelector("img")?.src || "https://via.placeholder.com/250";
+      const name = el.innerText.trim() || "Item";
+      const link = el.href;
 
-    container.innerHTML += card;
-  });
-}
-
-loadItems();
+      const card = `
+        <a href="${link}" target="_blank">
+          <div class="card">
+            <img src="${img}" />
+            <p>${name}</p>
+          </div>
+        </a>
+      `;
+      container.innerHTML += card;
+    });
+  } catch (err) {
+    document.getElementById("items").innerHTML = "<p>Error loading items. Try again later.</p>";
+    console.error(err);
+  }
+});
 </script>
+
 
 </body>
 </html>
+
+
